@@ -83,11 +83,14 @@ npm run build
 
 ## Deployment
 
-Pushes to `main` trigger [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml), which installs dependencies, builds the Vite site, and deploys the `dist` artifact to GitHub Pages. The workflow can also be run manually from the Actions tab. Once GitHub Pages is enabled for the repository, the deployment is available at:
+The live course game is hosted on Manus at:
 
-https://drvicki.github.io/shipit-the-full-stack-sprint/
+https://shipit-g93hvvld.manus.space
 
-The original Manus-hosted version remains at https://shipit-g93hvvld.manus.space until it is intentionally retired or repointed.
+Manus is the deployment target. This private GitHub repository mirrors the
+source for version control and review; it does not publish to GitHub Pages.
+Publish updates from the linked Manus WebDev project after the source changes
+have been reviewed.
 
 ## Scoring
 

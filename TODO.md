@@ -17,3 +17,4 @@
 - [x] **Polish and resilience** — Retro pixel design, responsive mobile layout, keyboard-accessible controls, visible focus states, reduced-motion support, synthesized sound effects with mute persistence, no horizontal overflow.
 - [x] **Delivery** — Route manifest, production build passes, logo metadata set, checkpoint pushed, game verified in Preview.
 - [x] **MySkillSphere embed** — The game is embedded in Lesson 1 of the ShipIt course on MySkillSphere, with the BookNook caption, instructional intro, and single large interactive game frame verified in the student preview.
+- [x] **Private GitHub source repository** — Source is connected to the private `DrVicki/shipit-the-full-stack-sprint` repository for version control. GitHub Pages is not used; Manus remains the live deployment target at https://shipit-g93hvvld.manus.space.

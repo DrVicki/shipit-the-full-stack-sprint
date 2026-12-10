@@ -42,3 +42,11 @@ The duplicate rich-text iframe was removed from Lesson 1 using the editor field.
 The separate SkillSphere task finished at 17:30:46 UTC. Checkpoint `fb1402c7df93b8caadc7d4a9cbe92003f8bf014b` changed only the caption line, and the publish request completed after a short propagation delay. The live JavaScript bundle `/assets/index-BVbFqc7i.js` contains the BookNook caption and no PeerPal text.
 
 Student preview verified at https://myskillsphere.com/learn/ship-it-the-full-stack-sprint-by-dr-vicki-bealman-1796323006141?module=930001: one “Interactive ShipIt game” section, one embedded frame, the BookNook caption, the intro paragraph, and a loaded game title screen reading “You are a TECH460 senior building BookNook, an ecommerce bookstore, as your individual capstone project.” `TODO.md` now marks the embed complete.
+
+## GitHub source repository (2026-12-10 17:52 UTC)
+
+- Private repository: https://github.com/DrVicki/shipit-the-full-stack-sprint
+- Connected as the canonical WebDev GitHub repository with the project’s existing history transferred without force-pushing.
+- The repository is private on a GitHub plan that does not include Pages, so GitHub Pages was not enabled or deployed.
+- The attempted Pages workflow and its placeholder were removed from `main`; the Pages-specific build changes were reverted.
+- Manus remains the deployment target: https://shipit-g93hvvld.manus.space. The GitHub repository is the private source mirror for version control and review.
