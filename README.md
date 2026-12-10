@@ -1,12 +1,31 @@
-# Ship It! The Full-Stack Sprint — TECH460 Senior Project Edition
+# Ship It! The Full-Stack Sprint
+
+**Live site:** [tech460shipit.org](https://tech460shipit.org/)
+
+[![Ship It! The Full-Stack Sprint homepage preview](docs/images/shipit-preview.png)](https://tech460shipit.org/)
 
 An interactive, retro pixel-art game **by Dr. Vicki Bealman** that turns the
 eight modules of **TECH460 Senior Project** into a playable full-stack campaign.
 
-You are a solo TECH460 senior building **BookNook**, an ecommerce bookstore, as your individual capstone project.
-Each module, choose to do the work **by hand** (slower, builds control) or
-**with AI** (faster, but its draft hides a flaw). Missed flaws become technical
-debt that resurfaces in the Module 8 capstone review.
+You are a solo TECH460 senior building **BookNook**, an ecommerce bookstore, as
+your individual capstone project. Each module, choose to do the work **by hand**
+(slower, builds control) or **with AI** (faster, but its draft hides a flaw).
+Missed flaws become technical debt that resurfaces in the Module 8 capstone
+review.
+
+The site is a static React single-page game. It has no backend, user accounts,
+or external database; progress and preferences are stored locally in the
+browser.
+
+## Highlights
+
+- **Eight-module TECH460 campaign** — Move through web foundations, JavaScript, React, Node/Express, MongoDB, auth, careers, and the capstone review.
+- **Full course map** — Review all 106 assignment items, 91 practices, seven graded discussions, five Course Project milestones, due dates, readings, and the 1,000-point grade scale.
+- **Manual-versus-AI decisions** — Choose the slower hand-built path or the faster AI path, then catch the flaw hidden in the AI draft.
+- **Hands-on challenges** — Place BookNook components into the UI, API, and database layers, or work through module knowledge checks.
+- **Capstone review** — Handle the final report, full-stack integration, and technical-debt scenarios before earning an ending.
+- **Retro presentation** — Pixel-art visuals, synthesized sound effects, responsive layouts, keyboard-accessible controls, and reduced-motion support.
+- **Local-first progress** — Personal best and sound preference survive page reloads through browser local storage.
 
 ## Full course map
 
@@ -67,34 +86,100 @@ CO6 authentication and authorization, CO7 full-stack careers, and the Module 8
 senior project. Module readings and the course-project sequence (Modules 2–6,
 50 points each) are summarized in [`COURSE-PROJECT.md`](./COURSE-PROJECT.md).
 
-## Run locally
+## Game flow
+
+| Screen | Purpose |
+| --- | --- |
+| Title | Start the campaign, open the course map, and see the personal best. |
+| Course Map | Review all eight modules, assignment chips, due dates, readings, and grading weights. |
+| Module Intro | Read the module topic and milestones, then choose manual or AI mode. |
+| Sprint | Complete the architecture challenge or knowledge check, or audit the AI draft for a hidden flaw. |
+| Module Complete | Review quality, trust, skill, and project-day changes before advancing. |
+| Capstone Review | Work through the final report, integration, and technical-debt scenarios. |
+| Ending | See the final score, rank, badges, skill bars, and replay option. |
+
+## Tech stack
+
+- React 18
+- TypeScript 5 (strict)
+- Vite 6
+- Plain CSS with responsive layouts and reduced-motion support
+- Google Fonts: Press Start 2P, JetBrains Mono, Inter
+- Generated pixel-art assets in `public/assets`
+
+## Getting started
+
+### Prerequisites
+
+- Node.js 20 or newer
+- npm 10 or newer
+
+### Install and run
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Open the local URL Vite prints (the project is configured for port 3000).
-Create a production build with:
+The development server runs at [http://localhost:3000](http://localhost:3000).
+
+### Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server on port 3000 |
+| `npm run build` | Type-check with TypeScript and build the production site to `dist/` |
+| `npm run preview` | Preview the production build |
+
+## Project structure
+
+```text
+.
+├── public/
+│   ├── assets/                 # Hero, demo-day, and logo artwork
+│   └── manus-routes.json       # Route manifest for the hosting platform
+├── src/
+│   ├── components/             # HUD, sprint map, mode picker, and shared UI
+│   │   └── screens/            # Title, course map, module intro, games, ending
+│   ├── game/
+│   │   ├── assets.ts           # Public artwork paths
+│   │   ├── audio.ts            # Synthesized sound effects
+│   │   ├── data.ts             # Module content, challenges, and AI reviews
+│   │   ├── scoring.ts          # Game state, scoring, ranks, and endings
+│   │   ├── storage.ts          # Local progress and sound preferences
+│   │   ├── syllabus.ts         # Full TECH460 course map data
+│   │   └── types.ts            # Shared TypeScript types
+│   ├── App.tsx                 # Screen state and game flow
+│   ├── main.tsx                # React entry point
+│   └── styles.css              # Theme, layout, and responsive styles
+├── docs/
+│   └── images/                 # README preview image
+├── app.config.ts               # Platform metadata and logo URL
+├── index.html
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
+```
+
+## Customizing course content
+
+Most content is data-driven and can be updated without changing the screen
+components:
+
+- `src/game/data.ts` — module titles, topics, manual challenges, quizzes, AI reviews, and capstone scenarios.
+- `src/game/syllabus.ts` — course modules, readings, assignments, due dates, grade weights, and the grade scale.
+- `src/game/scoring.ts` — initial game state, sprint outcomes, final score, ranks, and badges.
+- `src/game/storage.ts` — local-storage keys for personal best and sound preference.
+- `src/styles.css` — visual theme, layout, responsive behavior, and animation.
+
+## Build and deployment
 
 ```bash
 npm run build
 ```
 
-## Deployment
-
-The live course game is available at its custom domain:
-
-https://tech460shipit.org/
-
-It is hosted on Manus at:
-
-https://shipit-g93hvvld.manus.space
-
-Manus is the deployment target. This private GitHub repository mirrors the
-source for version control and review; it does not publish to GitHub Pages.
-Auto-publish is enabled in the Manus WebDev Dashboard: advancing `main`
-records a checkpoint and deploys the latest successful build automatically.
+The production output is written to `dist/`. The live course companion is
+available at [tech460shipit.org](https://tech460shipit.org/).
 
 ## Scoring
 
@@ -111,19 +196,18 @@ records a checkpoint and deploys the latest successful build automatically.
 - Ranks at 1300 / 1150 / 950: Full-Stack Capstone Lead, Production-Ready
   Developer, Full-Stack Apprentice, Junior Builder.
 - Badges include Capstone Complete, Zero Tech Debt, Hybrid Engineer,
-  Eagle-Eyed Reviewer, Craftsperson and Mentor’s Choice.
-
-Progress, personal best and sound preference are stored in the browser.
+  Eagle-Eyed Reviewer, Craftsperson and Mentor's Choice.
 
 ## Skills tracked
 
 `HTML & CSS`, `JavaScript`, `React`, `Node & Express`, `MongoDB`,
 `Auth & Security`, `Career Readiness`, `Project Delivery`.
 
-## Stack
+## Privacy
 
-Vite 6, React 18, TypeScript, hand-authored CSS, Google Fonts (Press Start 2P,
-JetBrains Mono, Inter), and generated pixel-art assets in `public/assets`.
+Ship It! does not require an account and does not transmit saved progress to a
+server. Personal best and sound preference remain in the browser's local
+storage on the device where they were set.
 
 ## Credits
 
