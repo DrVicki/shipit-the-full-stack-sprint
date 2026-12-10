@@ -81,6 +81,14 @@ Create a production build with:
 npm run build
 ```
 
+## Deployment
+
+Pushes to `main` trigger [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml), which installs dependencies, builds the Vite site, and deploys the `dist` artifact to GitHub Pages. The workflow can also be run manually from the Actions tab. Once GitHub Pages is enabled for the repository, the deployment is available at:
+
+https://drvicki.github.io/shipit-the-full-stack-sprint/
+
+The original Manus-hosted version remains at https://shipit-g93hvvld.manus.space until it is intentionally retired or repointed.
+
 ## Scoring
 
 - Start with 40 project days, quality 0 and mentor trust 60.
