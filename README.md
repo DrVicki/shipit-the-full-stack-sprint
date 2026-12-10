@@ -83,7 +83,11 @@ npm run build
 
 ## Deployment
 
-The live course game is hosted on Manus at:
+The live course game is available at its custom domain:
+
+https://tech460shipit.org/
+
+It is hosted on Manus at:
 
 https://shipit-g93hvvld.manus.space
 
