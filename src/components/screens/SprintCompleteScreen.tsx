@@ -55,7 +55,7 @@ export function SprintCompleteScreen({
           <b className="is-good">+{outcome.qualityDelta}</b>
         </div>
         <div className="delta">
-          <span className="hud-label">TEAM TRUST</span>
+          <span className="hud-label">MENTOR TRUST</span>
           <b className={outcome.trustDelta >= 0 ? 'is-good' : 'is-bad'}>
             {outcome.trustDelta >= 0 ? '+' : ''}
             {outcome.trustDelta}

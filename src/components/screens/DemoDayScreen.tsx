@@ -131,7 +131,7 @@ export function DemoDayScreen({
                     : 'magenta'
               }
             >
-              TEAM TRUST {trustDelta >= 0 ? '+' : ''}
+              MENTOR TRUST {trustDelta >= 0 ? '+' : ''}
               {trustDelta}
             </Tag>
             <Tag>{trust}/100 NOW</Tag>

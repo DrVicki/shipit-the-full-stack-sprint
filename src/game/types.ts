@@ -95,3 +95,33 @@ export interface EndingResult {
   rank: string;
   badges: string[];
 }
+
+export interface SyllabusDiscussion {
+  name: string;
+  points: number | null;
+  note: string;
+}
+
+export interface PracticeGroup {
+  lesson: string;
+  practices: string[];
+}
+
+export interface SyllabusDeliverable {
+  name: string;
+  points: number | null;
+  note: string;
+}
+
+export interface CourseModule {
+  number: number;
+  topic: string;
+  co: string;
+  due: string;
+  readings: string;
+  discussions: SyllabusDiscussion[];
+  practiceGroups: PracticeGroup[];
+  project?: SyllabusDeliverable;
+  career?: SyllabusDeliverable;
+  capstone?: SyllabusDeliverable;
+}

@@ -101,7 +101,7 @@ export function EndingScreen({
         <img
           className="ending-art"
           src={DEMO_ART}
-          alt="Pixel art of the student team presenting PeerPal at the capstone review"
+          alt="Pixel art of a solo student developer presenting BookNook at the capstone review"
         />
         <div className="ending-hero-content">
           <p className="eyebrow">MODULE 8 // SENIOR PROJECT SHIPPED</p>
@@ -200,9 +200,9 @@ export function EndingScreen({
             technical debt.
           </li>
           <li>
-            The strongest teams combine both: use AI for drafts, and keep the
-            judgment (requirements, design, security, communication) human —
-            then document the whole process in the final report.
+            The strongest approach combines both: use AI for drafts, and keep
+            the judgment (requirements, design, security, communication) human
+            — then document the whole process in the final report.
           </li>
         </ul>
       </Panel>

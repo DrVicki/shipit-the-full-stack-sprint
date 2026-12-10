@@ -13,9 +13,11 @@ const PRACTICE = [
 export function TitleScreen({
   best,
   onStart,
+  onOpenMap,
 }: {
   best: number;
   onStart: () => void;
+  onOpenMap: () => void;
 }) {
   return (
     <div className="title-screen">
@@ -34,10 +36,10 @@ export function TitleScreen({
             by <b>Dr. Vicki Bealman</b>
           </p>
           <p className="lede">
-            You lead a student dev team shipping <b>PeerPal</b>, a campus
-            tutoring app, through eight modules of TECH460 Senior Project —
-            from HTML/CSS structure and JavaScript to React, Node/Express,
-            MongoDB, auth, careers and the final capstone.
+            You are a TECH460 senior building <b>BookNook</b>, an ecommerce
+            bookstore, as your individual capstone project — eight modules from
+            HTML/CSS structure and JavaScript to React, Node/Express, MongoDB,
+            auth, careers and the final review.
           </p>
 
           <div className="meta-row" aria-label="Game facts">
@@ -50,25 +52,36 @@ export function TitleScreen({
             <button type="button" className="btn btn-primary btn-xl" onClick={onStart}>
               <span aria-hidden="true">▶</span> START GAME
             </button>
+            <button
+              type="button"
+              className="btn btn-outline btn-xl"
+              onClick={onOpenMap}
+            >
+              <span aria-hidden="true">🗺️</span> COURSE MAP
+            </button>
             {best > 0 ? (
               <p className="best-score">
                 PERSONAL BEST <b>{String(best).padStart(4, '0')}</b>
               </p>
             ) : null}
           </div>
+          <p className="syllabus-teaser">
+            FULL SYLLABUS MAP · 7 GRADED DISCUSSIONS · 91 PRACTICES · 5 PROJECT
+            MILESTONES · CAREER EXPLORER · CAPSTONE
+          </p>
         </div>
 
         <figure className="hero-art">
           <div className="art-frame">
             <img
               src={HERO_ART}
-              alt="Pixel art of a student capstone team building the PeerPal app in a neon-lit dorm room"
+              alt="Pixel art of a solo student developer building the BookNook storefront in a neon-lit dorm room"
             />
             <span className="art-corner art-corner-tl" aria-hidden="true" />
             <span className="art-corner art-corner-br" aria-hidden="true" />
           </div>
           <figcaption>
-            <span>PEERPAL</span> // TECH460 CAPSTONE — BUILD 1.0
+            <span>BOOKNOOK</span> // TECH460 CAPSTONE — BUILD 1.0
           </figcaption>
         </figure>
       </div>
@@ -120,7 +133,7 @@ export function TitleScreen({
       </div>
 
       <p className="title-footnote">
-        MODULES 1–8 · 40 PROJECT DAYS · METERS: QUALITY, TEAM TRUST, DAYS
+        MODULES 1–8 · 40 PROJECT DAYS · METERS: QUALITY, MENTOR TRUST, DAYS
       </p>
     </div>
   );

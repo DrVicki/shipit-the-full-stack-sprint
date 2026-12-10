@@ -146,7 +146,7 @@ export function getEnding(game: GameState): EndingResult {
   if (game.modes.filter((mode) => mode === 'hand').length === LEVELS.length) {
     badges.push('✋ Craftsperson');
   }
-  if (game.trust >= 85) badges.push('💬 Team Glue');
+  if (game.trust >= 85) badges.push('🏅 Mentor’s Choice');
 
   return { score, rank, badges };
 }

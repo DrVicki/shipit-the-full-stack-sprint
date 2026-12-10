@@ -3,6 +3,7 @@ import { Hud } from './components/Hud';
 import { SprintMap } from './components/SprintMap';
 import { AiReviewGame } from './components/screens/AiReviewGame';
 import { ArchitectureGame } from './components/screens/ArchitectureGame';
+import { CourseMapScreen } from './components/screens/CourseMapScreen';
 import { DemoDayScreen } from './components/screens/DemoDayScreen';
 import { EndingScreen } from './components/screens/EndingScreen';
 import { LevelIntroScreen } from './components/screens/LevelIntroScreen';
@@ -30,11 +31,19 @@ import type {
   SprintResult,
 } from './game/types';
 
-type Screen = 'title' | 'intro' | 'play' | 'complete' | 'demo' | 'ending';
+type Screen =
+  | 'title'
+  | 'map'
+  | 'intro'
+  | 'play'
+  | 'complete'
+  | 'demo'
+  | 'ending';
 
 export default function App() {
   const [game, setGame] = useState<GameState>(createInitialGame);
   const [screen, setScreen] = useState<Screen>('title');
+  const [mapReturn, setMapReturn] = useState<Screen>('title');
   const [mode, setMode] = useState<Mode>('hand');
   const [result, setResult] = useState<SprintResult | null>(null);
   const [outcome, setOutcome] = useState<SprintOutcome | null>(null);
@@ -65,6 +74,18 @@ export default function App() {
     setOutcome(null);
     setScreen('intro');
     sfx.start();
+  };
+
+  const openMap = () => {
+    if (screen === 'map') return;
+    setMapReturn(screen);
+    setScreen('map');
+    sfx.select();
+  };
+
+  const closeMap = () => {
+    setScreen(mapReturn);
+    sfx.select();
   };
 
   const chooseMode = (chosen: Mode) => {
@@ -146,15 +167,20 @@ export default function App() {
       <Hud
         game={game}
         soundOn={soundOn}
+        onOpenMap={openMap}
         onToggleSound={() => setSoundOn((value) => !value)}
       />
 
       <main className="wrap">
-        <SprintMap level={game.level} />
+        {screen === 'map' ? null : <SprintMap level={game.level} />}
 
         <div className="screen" key={`${screen}-${game.level}`}>
           {screen === 'title' ? (
-            <TitleScreen best={best} onStart={startGame} />
+            <TitleScreen best={best} onStart={startGame} onOpenMap={openMap} />
+          ) : null}
+
+          {screen === 'map' ? (
+            <CourseMapScreen currentLevel={game.level} onBack={closeMap} />
           ) : null}
 
           {screen === 'intro' ? (
@@ -162,6 +188,7 @@ export default function App() {
               levelIndex={game.level}
               days={game.days}
               onChoose={chooseMode}
+              onOpenMap={openMap}
             />
           ) : null}
 

@@ -114,34 +114,34 @@ export const PHASES = [
 
 export const ARCHITECTURE_ITEMS: ArchitectureItem[] = [
   {
-    title: 'Semantic header, nav and form',
+    title: 'Book catalog landing page',
     layer: 'UI',
-    why: 'HTML gives the page meaning and structure in the browser.',
+    why: 'HTML gives the BookNook storefront meaning and structure in the browser.',
   },
   {
-    title: 'Responsive CSS grid',
+    title: 'Responsive book grid and cover images',
     layer: 'UI',
-    why: 'Layout and presentation are client-side concerns.',
+    why: 'CSS layout and responsive grids are client-side presentation concerns.',
   },
   {
-    title: 'Sign-up form and validation messages',
+    title: 'Search, genre filters and cart controls',
     layer: 'UI',
-    why: 'The browser collects input, but it is never a security boundary.',
+    why: 'The browser collects shopper input, but it is never a security boundary.',
   },
   {
-    title: 'Express route: POST /api/users',
+    title: 'Express route: GET /api/books',
     layer: 'API',
-    why: 'Server routes receive requests and enforce business rules.',
+    why: 'Server routes receive requests and return catalog data.',
   },
   {
-    title: 'Server-side input validation',
+    title: 'Server-side cart totals and stock checks',
     layer: 'API',
-    why: 'Never trust the browser; validate again before saving data.',
+    why: 'Never trust browser prices; recalculate totals and inventory on the server.',
   },
   {
-    title: 'users collection in MongoDB',
+    title: 'books and orders collections in MongoDB',
     layer: 'DB',
-    why: 'MongoDB stores the persistent user records.',
+    why: 'MongoDB stores the catalog, customer and order records.',
   },
 ];
 
@@ -152,28 +152,27 @@ export const LEVELS: Level[] = [
     icon: '🌐',
     kind: 'HTML · CSS · APP STRUCTURE',
     objective:
-      'Map the three layers of a web application and see how HTML, CSS, React, Express and MongoDB fit together.',
+      'Map the three layers of the BookNook ecommerce bookstore and see how HTML, CSS, React, Express and MongoDB fit together.',
     handText:
-      'Place six app components into the UI, API or database layer.',
+      'Place six BookNook storefront components into the UI, API or database layer.',
     aiText:
-      'Ask AI to sketch the app structure, then audit its client/server boundaries.',
+      'Ask AI to sketch the bookstore structure, then audit its client/server boundaries.',
     flaw: 'a database call inside browser code (Module 1)',
     handGame: 'architecture',
     review: {
       prompt:
-        'An AI drafted this sign-up component for your React app. Which line would you block before it ships?',
+        'An AI drafted this product page for BookNook. Which line would you block before it ships?',
       lines: [
-        'export default function SignUp() {',
-        "  const [email, setEmail] = useState('');",
-        '  const save = async () => {',
-        "    await db.collection('users').insertOne({ email });",
+        'export default function BookPage({ bookId }) {',
+        '  const addToCart = async () => {',
+        "    await db.collection('carts').insertOne({ bookId });",
         '  };',
-        '  return <form onSubmit={save}>…</form>;',
+        '  return <button onClick={addToCart}>Add to cart</button>;',
         '}',
       ],
-      flaw: 3,
+      flaw: 2,
       explain:
-        'A MongoDB handle belongs on the server. Importing it into a React component ships database credentials to the browser and lets users bypass your API. Browser code should POST to an Express route; only the server talks to MongoDB.',
+        'A MongoDB handle belongs on the server. Importing it into a React component ships database credentials to the browser and lets shoppers bypass your API. The browser should POST to an Express cart route; only the server talks to MongoDB.',
       code: true,
     },
   },
@@ -183,7 +182,7 @@ export const LEVELS: Level[] = [
     icon: '⚡',
     kind: 'VARIABLES · FUNCTIONS · ARRAYS',
     objective:
-      'Use JavaScript values, functions and array methods to turn raw data into app logic.',
+      'Use JavaScript values, functions and array methods to turn raw book data into storefront logic.',
     handText:
       'Answer three language questions and debug a cart total.',
     aiText:
@@ -278,7 +277,7 @@ export const LEVELS: Level[] = [
     ],
     review: {
       prompt:
-        'The AI wrote this cart helper for your JavaScript module. What is the bug?',
+        'The AI wrote this cart helper for the BookNook storefront. What is the bug?',
       lines: [
         'function applyDiscount(cart, pct) {',
         '  const total = cart.reduce((sum, item) => sum + item.price, 0);',
@@ -298,11 +297,11 @@ export const LEVELS: Level[] = [
     icon: '⚛️',
     kind: 'COMPONENTS · PROPS · STATE',
     objective:
-      'Build reusable React components and update state without mutating it.',
+      'Build reusable React components for the bookstore and update cart state without mutating it.',
     handText:
-      'Answer three React questions about components, props and state.',
+      'Answer three React questions about cart components, props and state.',
     aiText:
-      'Let AI refactor a profile editor, then catch the state bug.',
+      'Let AI refactor the shopping cart, then catch the state bug.',
     flaw: 'a component mutating state directly (Module 3)',
     handGame: 'quiz',
     quiz: [
@@ -334,24 +333,24 @@ export const LEVELS: Level[] = [
       {
         prompt: 'Which update follows React’s immutable-state rule?',
         code: [
-          'const [items, setItems] = useState([]);',
-          '// Add newItem to the list',
+          'const [cart, setCart] = useState([]);',
+          '// Add newBook to the cart',
         ],
         options: [
           {
-            text: 'setItems([...items, newItem]);',
+            text: 'setCart([...cart, newBook]);',
             correct: true,
             feedback:
               'A new array is created, so React sees a changed reference.',
           },
           {
-            text: 'items.push(newItem); setItems(items);',
+            text: 'cart.push(newBook); setCart(cart);',
             correct: false,
             feedback:
               'This mutates the existing array and passes back the same reference.',
           },
           {
-            text: 'items = [...items, newItem];',
+            text: 'cart = [...cart, newBook];',
             correct: false,
             feedback:
               'Reassigning the variable does not tell React to re-render.',
@@ -361,7 +360,7 @@ export const LEVELS: Level[] = [
           'Create a new array or object instead of changing the old one. Immutable updates make changes visible and keep rendering predictable.',
       },
       {
-        prompt: 'Why does React ask for a stable `key` on each list item?',
+        prompt: 'Why does React ask for a stable `key` on each book card?',
         options: [
           {
             text: 'It helps React match items between renders',
@@ -383,25 +382,25 @@ export const LEVELS: Level[] = [
           },
         ],
         explain:
-          'Use a stable, unique value such as a database id — not the array index when the list can reorder — so React updates the right component.',
+          'Use a stable, unique value such as a book id — not the array index when the catalog can reorder — so React updates the right card.',
       },
     ],
     review: {
       prompt:
-        'The AI generated this profile editor. Which line would cause React not to re-render reliably?',
+        'The AI generated this shopping-cart component. Which line would cause React not to re-render reliably?',
       lines: [
-        'function ProfileEditor() {',
-        "  const [user, setUser] = useState({ name: 'Ada', skills: [] });",
-        '  const addSkill = (skill) => {',
-        '    user.skills.push(skill);',
-        '    setUser(user);',
+        'function Cart() {',
+        '  const [items, setItems] = useState([]);',
+        '  const addBook = (book) => {',
+        '    items.push(book);',
+        '    setItems(items);',
         '  };',
-        '  return <SkillList skills={user.skills} />;',
+        '  return <BookList books={items} />;',
         '}',
       ],
       flaw: 3,
       explain:
-        '`user.skills.push` mutates the existing object, and `setUser(user)` passes the same reference back to React. Create a new object instead: `setUser({ ...user, skills: [...user.skills, skill] })`.',
+        '`items.push(book)` mutates the existing array, and `setItems(items)` passes the same reference back to React. Create a new array instead: `setItems([...items, book])`.',
       code: true,
     },
   },
@@ -411,31 +410,31 @@ export const LEVELS: Level[] = [
     icon: '🖥️',
     kind: 'NODE · EXPRESS · REST',
     objective:
-      'Build an Express API with routes, middleware, status codes and environment variables.',
+      'Build the BookNook Express API with routes, middleware, status codes and environment variables.',
     handText:
       'Answer three server questions about routes, middleware and secrets.',
     aiText:
-      'Let AI scaffold a sign-up route, then review its defaults.',
-    flaw: 'a new-user route that silently grants admin (Module 4)',
+      'Let AI scaffold a customer sign-up route, then review its defaults.',
+    flaw: 'a customer sign-up route that silently grants admin (Module 4)',
     handGame: 'quiz',
     quiz: [
       {
-        prompt: 'Which Express route responds to a GET request for /api/projects?',
+        prompt: 'Which Express route responds to a GET request for /api/books?',
         options: [
           {
-            text: "app.get('/api/projects', handler);",
+            text: "app.get('/api/books', handler);",
             correct: true,
             feedback:
               'The HTTP method and path match the request.',
           },
           {
-            text: "app.post('/api/projects', handler);",
+            text: "app.post('/api/books', handler);",
             correct: false,
             feedback:
               '`post` handles creates, not reads.',
           },
           {
-            text: "app.use('/api/projects');",
+            text: "app.use('/api/books');",
             correct: false,
             feedback:
               '`use` mounts middleware; it does not define this GET handler.',
@@ -497,20 +496,20 @@ export const LEVELS: Level[] = [
     ],
     review: {
       prompt:
-        'An AI scaffolded this Express sign-up route. What would you reject in review?',
+        'An AI scaffolded this customer sign-up route for BookNook. What would you reject in review?',
       lines: [
-        "app.post('/api/users', async (req, res) => {",
-        '  const user = await User.create({',
+        "app.post('/api/customers', async (req, res) => {",
+        '  const customer = await Customer.create({',
         '    email: req.body.email,',
-        '    password: req.body.password,',
+        '    password: await hashPassword(req.body.password),',
         "    role: 'admin'",
         '  });',
-        '  res.status(201).json(user);',
+        '  res.status(201).json(customer);',
         '});',
       ],
       flaw: 4,
       explain:
-        'Every new account is created as an admin. Public sign-ups should default to a normal user role; admin rights must be granted deliberately. The route also needs validation and password hashing, but the hard-coded admin is the critical flaw.',
+        'Every new customer account is created as an admin. Public sign-ups should default to a normal customer role; admin rights must be granted deliberately. The route still needs input validation, but the hard-coded admin is the critical flaw.',
       code: true,
     },
   },
@@ -520,12 +519,12 @@ export const LEVELS: Level[] = [
     icon: '🍃',
     kind: 'DOCUMENTS · COLLECTIONS · QUERIES',
     objective:
-      'Model data in MongoDB collections and write safe, indexed queries.',
+      'Model the BookNook catalog and orders in MongoDB collections and write safe, indexed queries.',
     handText:
-      'Answer three database questions about documents, references and query safety.',
+      'Answer three database questions about catalog documents, references and query safety.',
     aiText:
       'Let AI write a login query, then catch the injection risk.',
-    flaw: 'a login query that trusts raw user input (Module 5)',
+    flaw: 'a customer login query that trusts raw user input (Module 5)',
     handGame: 'quiz',
     quiz: [
       {
@@ -554,29 +553,29 @@ export const LEVELS: Level[] = [
           'A database contains collections; a collection contains documents. Documents can embed related data or reference other documents.',
       },
       {
-        prompt: 'Which query finds only projects whose status is active?',
+        prompt: 'Which query finds only in-stock mystery books?',
         options: [
           {
-            text: "{ status: 'active' }",
+            text: "{ genre: 'mystery', inStock: true }",
             correct: true,
             feedback:
-              'This matches documents whose status field equals the string.',
+              'This matches documents with both field values.',
           },
           {
-            text: '{ status: true }',
+            text: "{ genre: true, inStock: 'mystery' }",
             correct: false,
             feedback:
-              'That matches a boolean, not the string `active`.',
+              'The values are swapped and the types are wrong.',
           },
           {
-            text: "{ active: 'status' }",
+            text: "{ mystery: 'genre' }",
             correct: false,
             feedback:
               'The field and value are reversed.',
           },
         ],
         explain:
-          'A MongoDB filter is an object of field-to-value conditions. Add indexes on fields you query often, and shape documents around how the app reads them.',
+          'A MongoDB filter is an object of field-to-value conditions. Combine conditions to narrow the catalog, add indexes on fields you query often, and shape documents around how the storefront reads them.',
       },
       {
         prompt: 'What is the safest way to handle a user’s email in a MongoDB query?',
@@ -606,7 +605,7 @@ export const LEVELS: Level[] = [
     ],
     review: {
       prompt:
-        'The AI wrote this MongoDB login lookup. Which line lets an attacker inject a query operator?',
+        'The AI wrote this customer login lookup for BookNook. Which line lets an attacker inject a query operator?',
       lines: [
         "app.post('/api/login', async (req, res) => {",
         '  const query = { email: req.body.email };',
@@ -627,7 +626,7 @@ export const LEVELS: Level[] = [
     icon: '🔐',
     kind: 'AUTHENTICATION · AUTHORIZATION · JWT',
     objective:
-      'Separate authentication from authorization and verify every token and permission.',
+      'Separate authentication from authorization for BookNook and verify every token and permission.',
     handText:
       'Answer three security questions about hashing, JWTs and access control.',
     aiText:
@@ -713,7 +712,7 @@ export const LEVELS: Level[] = [
     ],
     review: {
       prompt:
-        'This Express middleware is supposed to protect a private route. Which line is the security hole?',
+        'This Express middleware is supposed to protect the BookNook admin inventory route. Which line is the security hole?',
       lines: [
         "app.use('/api/admin', (req, res, next) => {",
         "  const token = req.headers.authorization?.split(' ')[1];",
@@ -735,7 +734,7 @@ export const LEVELS: Level[] = [
     icon: '🚀',
     kind: 'ROLES · PORTFOLIO · INTERVIEWS',
     objective:
-      'Map full-stack career paths and build evidence that proves your skills.',
+      'Map full-stack career paths and build portfolio evidence from your BookNook project.',
     handText:
       'Answer three career questions about roles, portfolios and interviews.',
     aiText:
@@ -747,7 +746,7 @@ export const LEVELS: Level[] = [
         prompt: 'Which portfolio item gives a hiring manager the strongest evidence?',
         options: [
           {
-            text: 'A deployed full-stack app with a repo and a README explaining your decisions',
+            text: 'A deployed ecommerce bookstore with a repo and a README explaining your decisions',
             correct: true,
             feedback:
               'Working software plus a clear explanation shows both skill and judgment.',
@@ -775,7 +774,7 @@ export const LEVELS: Level[] = [
             text: 'Junior developer, apprentice or internship',
             correct: true,
             feedback:
-              'These roles build experience while you contribute to a real team.',
+              'These roles build experience while you contribute to a real codebase.',
           },
           {
             text: 'Senior architect',
@@ -823,7 +822,7 @@ export const LEVELS: Level[] = [
       prompt:
         'You asked an AI career coach for a full-stack job plan. Which line should you ignore?',
       lines: [
-        '“Build two or three portfolio projects with a React client, an Express API, and a MongoDB database.”',
+        '“Build two or three portfolio projects with a React storefront, an Express API, and a MongoDB database.”',
         '“Publish at least one project so recruiters can try it, and link the repository.”',
         '“Skip junior roles and apply only to senior positions to save time.”',
         '“Practice explaining the trade-offs you made in your projects.”',
@@ -835,29 +834,29 @@ export const LEVELS: Level[] = [
   },
 ];
 
-const TEAMMATE_SCENARIO: DemoScenario = {
-  text: 'Your capstone teammate’s section of the final report is thin and the presentation is tomorrow. How do you respond?',
+const SOLO_REPORT_SCENARIO: DemoScenario = {
+  text: 'It’s two days before your individual capstone presentation, and your report still lacks testing and reflection sections. How do you respond?',
   options: [
     {
-      text: 'Quietly rewrite it yourself tonight',
-      score: 0.3,
-      feedback: 'Hides the problem and burns you out.',
+      text: 'Paste AI-written paragraphs without checking them',
+      score: 0.2,
+      feedback: 'Unverified claims can collapse under a reviewer’s questions.',
     },
     {
-      text: 'Call them out in front of the group',
-      score: 0,
-      feedback: 'Public blame kills psychological safety.',
-    },
-    {
-      text: 'Ask privately what’s blocking them and split the remaining work',
+      text: 'Cut nonessential scope, document what works, and prepare an honest limitations slide',
       score: 1,
-      feedback: 'Curious, direct and solution-focused.',
+      feedback: 'Focused, honest and realistic under a deadline.',
+    },
+    {
+      text: 'Skip the presentation and hope for a passing grade',
+      score: 0,
+      feedback: 'You lose the chance to defend the work you shipped.',
     },
   ],
 };
 
 const INTEGRATION_SCENARIO: DemoScenario = {
-  text: 'A reviewer asks: “Walk me through how your React client, Express API, MongoDB database and auth layer work together.”',
+  text: 'A reviewer asks: “Walk me through how your React storefront, Express API, MongoDB catalog and auth layer work together.”',
   options: [
     {
       text: '“React talks directly to MongoDB; Express is optional.”',
@@ -866,7 +865,7 @@ const INTEGRATION_SCENARIO: DemoScenario = {
         'That would expose the database and skip your server-side controls.',
     },
     {
-      text: '“React sends requests to Express; Express validates input, checks the JWT and reads or writes MongoDB. Secrets stay on the server.”',
+      text: '“React sends requests to Express; Express validates the cart, checks the JWT and reads or writes the MongoDB catalog. Secrets stay on the server.”',
       score: 1,
       feedback:
         'Accurate, clear, and shows you understand every layer.',
@@ -955,5 +954,5 @@ export function getDemoScenarios(
     };
   }
 
-  return [TEAMMATE_SCENARIO, INTEGRATION_SCENARIO, judgeScenario];
+  return [SOLO_REPORT_SCENARIO, INTEGRATION_SCENARIO, judgeScenario];
 }

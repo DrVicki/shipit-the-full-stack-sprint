@@ -4,6 +4,7 @@ import type { GameState } from '../game/types';
 interface HudProps {
   game: GameState;
   soundOn: boolean;
+  onOpenMap: () => void;
   onToggleSound: () => void;
 }
 
@@ -38,7 +39,7 @@ function Meter({
   );
 }
 
-export function Hud({ game, soundOn, onToggleSound }: HudProps) {
+export function Hud({ game, soundOn, onOpenMap, onToggleSound }: HudProps) {
   return (
     <header className="hud">
       <div className="hud-inner">
@@ -59,19 +60,31 @@ export function Hud({ game, soundOn, onToggleSound }: HudProps) {
         </div>
 
         <Meter label="QUALITY" value={game.quality} tone="quality" />
-        <Meter label="TEAM TRUST" value={game.trust} tone="trust" />
+        <Meter label="MENTOR TRUST" value={game.trust} tone="trust" />
 
-        <button
-          type="button"
-          className="sound-toggle"
-          onClick={onToggleSound}
-          aria-pressed={soundOn}
-          aria-label="Sound effects"
-          title={soundOn ? 'Mute sound effects' : 'Enable sound effects'}
-        >
-          <span aria-hidden="true">{soundOn ? '🔊' : '🔇'}</span>
-          <span className="sound-text">{soundOn ? 'SOUND' : 'MUTED'}</span>
-        </button>
+        <div className="hud-actions">
+          <button
+            type="button"
+            className="hud-button map-toggle"
+            onClick={onOpenMap}
+            aria-label="Open the TECH460 course map"
+            title="Open the full TECH460 course map"
+          >
+            <span aria-hidden="true">🗺️</span>
+            <span className="map-text">MAP</span>
+          </button>
+          <button
+            type="button"
+            className="hud-button sound-toggle"
+            onClick={onToggleSound}
+            aria-pressed={soundOn}
+            aria-label="Sound effects"
+            title={soundOn ? 'Mute sound effects' : 'Enable sound effects'}
+          >
+            <span aria-hidden="true">{soundOn ? '🔊' : '🔇'}</span>
+            <span className="sound-text">{soundOn ? 'SOUND' : 'MUTED'}</span>
+          </button>
+        </div>
       </div>
     </header>
   );
