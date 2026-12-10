@@ -16,4 +16,4 @@
 - [x] **Ending** — Final score, course rank (Full-Stack Capstone Lead / Production-Ready Developer / Full-Stack Apprentice / Junior Builder), earned badges (Capstone Complete, Zero Tech Debt, Hybrid Engineer, Eagle-Eyed Reviewer, Craftsperson, Mentor’s Choice), eight course-skill bars, a how-you-worked summary, the capstone lessons, confetti, personal best and Play Again.
 - [x] **Polish and resilience** — Retro pixel design, responsive mobile layout, keyboard-accessible controls, visible focus states, reduced-motion support, synthesized sound effects with mute persistence, no horizontal overflow.
 - [x] **Delivery** — Route manifest, production build passes, logo metadata set, checkpoint pushed, game verified in Preview.
-- [ ] **MySkillSphere embed** — Place the game in Lesson 1 of the ShipIt course on MySkillSphere. The game is ready; the admin course editor still requires a completed Manus/Google sign-in.
+- [x] **MySkillSphere embed** — The game is embedded in Lesson 1 of the ShipIt course on MySkillSphere, with the BookNook caption, instructional intro, and single large interactive game frame verified in the student preview.
