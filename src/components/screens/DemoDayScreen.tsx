@@ -58,20 +58,20 @@ export function DemoDayScreen({
   return (
     <Panel className="demo-panel">
       <ScreenHeader
-        eyebrow="PHASE 5 OF 5 · WEEK 6"
-        title={`Final Review — ${round + 1}/3`}
-        icon="📊"
+        eyebrow="MODULE 8 OF 8 · CAPSTONE"
+        title={`Capstone Review — ${round + 1}/3`}
+        icon="🎓"
         tags={['REPORT · DEMO · REFLECTION']}
       />
 
       <p className="note demo-deliverable">
-        WEEK 6 DELIVERABLE · A report detailing the process of creating a
-        full-stack application.
+        MODULE 8 DELIVERABLE · The senior project report, live demo and
+        reflection on the full-stack process.
       </p>
 
       <div
         className="demo-progress"
-        aria-label={`Final review scenario ${round + 1} of 3`}
+        aria-label={`Capstone review scenario ${round + 1} of 3`}
       >
         {[0, 1, 2].map((index) => (
           <span

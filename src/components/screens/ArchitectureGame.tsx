@@ -43,31 +43,31 @@ export function ArchitectureGame({
   };
 
   const submit = () => {
-    onDone({
-      perf: score / 6,
-      detail: `You placed ${score}/6 components correctly. Kiln/JSX pages talk to API routes; API routes talk to MongoDB. Each layer stays replaceable.`,
-    });
+      onDone({
+        perf: score / 6,
+        detail: `You placed ${score}/6 components correctly. HTML/CSS render the UI, Express routes handle the API, and MongoDB stores the data. Each layer has one job.`,
+      });
   };
 
   return (
     <Panel className="architecture-panel">
       <ScreenHeader
-        eyebrow="PHASE 2 // KILN FULL STACK"
-        title="Architect the Kiln stack"
-        icon="🧱"
-        tags={['6 COMPONENTS', 'KILN + MONGODB']}
+        eyebrow="MODULE 1 // WEB FOUNDATIONS"
+        title="Map the three-layer app"
+        icon="🌐"
+        tags={['6 COMPONENTS', 'HTML/CSS + EXPRESS + MONGO']}
       />
 
       <p className="prompt">
-        Click each component to cycle it into the right layer. Kiln renders the
-        JSX pages; API routes talk to MongoDB.
+        Click each component to cycle it into the right layer. HTML and CSS
+        render the UI; Express routes form the API; MongoDB stores the data.
       </p>
 
       <div className="layer-legend" aria-label="Layers">
         <span className="layer-pill layer-ui">UI</span>
-        <span className="layer-desc">Kiln/JSX pages</span>
+        <span className="layer-desc">HTML/CSS/React</span>
         <span className="layer-pill layer-api">API</span>
-        <span className="layer-desc">server routes</span>
+        <span className="layer-desc">Express routes</span>
         <span className="layer-pill layer-db">DB</span>
         <span className="layer-desc">MongoDB</span>
       </div>

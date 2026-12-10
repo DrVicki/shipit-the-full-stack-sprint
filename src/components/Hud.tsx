@@ -44,7 +44,7 @@ export function Hud({ game, soundOn, onToggleSound }: HudProps) {
       <div className="hud-inner">
         <div
           className="hud-brand"
-          aria-label="Ship It! The Full-Stack Sprint, course project edition by Dr. Vicki Bealman"
+          aria-label="Ship It! The Full-Stack Sprint, TECH460 senior project edition by Dr. Vicki Bealman"
         >
           <img className="hud-logo" src={LOGO_ART} alt="" />
           <span className="hud-brand-text">

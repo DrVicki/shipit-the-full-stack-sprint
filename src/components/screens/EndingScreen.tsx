@@ -101,11 +101,11 @@ export function EndingScreen({
         <img
           className="ending-art"
           src={DEMO_ART}
-          alt="Pixel art of the student team presenting PeerPal at the final review"
+          alt="Pixel art of the student team presenting PeerPal at the capstone review"
         />
         <div className="ending-hero-content">
-          <p className="eyebrow">WEEK 6 // COURSE PROJECT SHIPPED</p>
-          <h2 className="ending-title">🎓 Course project shipped!</h2>
+          <p className="eyebrow">MODULE 8 // SENIOR PROJECT SHIPPED</p>
+          <h2 className="ending-title">🎓 Senior project shipped!</h2>
           <div className="big-score" aria-label={`Final score ${result.score}`}>
             {String(shownScore).padStart(4, '0')}
           </div>
@@ -113,7 +113,7 @@ export function EndingScreen({
           {isNewBest ? (
             <span className="new-best">★ NEW PERSONAL BEST ★</span>
           ) : null}
-          <span className="report-stamp">📄 PROCESS REPORT · DELIVERED</span>
+          <span className="report-stamp">📄 CAPSTONE REPORT · DELIVERED</span>
         </div>
       </Panel>
 
@@ -139,12 +139,12 @@ export function EndingScreen({
             <div className="worked-stat">
               <span className="hud-label">BY HAND</span>
               <b>{handCount}</b>
-              <small>phases</small>
+              <small>modules</small>
             </div>
             <div className="worked-stat">
               <span className="hud-label">WITH AI</span>
               <b>{aiCount}</b>
-              <small>phases</small>
+              <small>modules</small>
             </div>
             <div className="worked-stat">
               <span className="hud-label">FLAWS CAUGHT</span>
@@ -156,14 +156,14 @@ export function EndingScreen({
             <div className="worked-stat">
               <span className="hud-label">DAYS LEFT</span>
               <b>{game.days}</b>
-              <small>of 26</small>
+              <small>of 40</small>
             </div>
           </div>
           <p className="worked-verdict">
             {game.debt.length
               ? `You shipped with ${game.debt.length} unresolved flaw${game.debt.length === 1 ? '' : 's'}. Fast work without review is borrowed time.`
               : aiCount > 0
-                ? 'You used AI without letting it own your judgment. That is the job — and you documented the process.'
+                ? 'You used AI without letting it own your judgment. That is the job — and you documented the capstone process.'
                 : 'You built everything by hand. Deep skill, hard-won control, and a lot of respect for the craft.'}
           </p>
         </Panel>
@@ -211,11 +211,11 @@ export function EndingScreen({
         <button type="button" className="btn btn-magenta btn-xl" onClick={onReplay}>
           ↻ Play again
         </button>
-        <p className="note">26 days. Five phases. Your next run could be cleaner.</p>
+        <p className="note">40 days. Eight modules. Your next run could be cleaner.</p>
       </div>
 
       <p className="ending-byline">
-        A course project by <b>Dr. Vicki Bealman</b>
+        A TECH460 senior project game by <b>Dr. Vicki Bealman</b>
       </p>
     </div>
   );

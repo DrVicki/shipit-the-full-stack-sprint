@@ -1,3 +1,4 @@
+import { AI_COST, HAND_COST } from '../game/data';
 import type { Level, Mode } from '../game/types';
 
 export function ModePicker({
@@ -18,7 +19,7 @@ export function ModePicker({
           <span className="mode-icon" aria-hidden="true">
             ✋
           </span>
-          <span className="mode-cost">5 DAYS</span>
+          <span className="mode-cost">{HAND_COST} DAYS</span>
         </span>
         <span className="mode-name">MANUAL CODE</span>
         <span className="mode-desc">{level.handText}</span>
@@ -37,7 +38,7 @@ export function ModePicker({
           <span className="mode-icon" aria-hidden="true">
             🤖
           </span>
-          <span className="mode-cost">2 DAYS</span>
+          <span className="mode-cost">{AI_COST} DAYS</span>
         </span>
         <span className="mode-name">AI STUDIO</span>
         <span className="mode-desc">{level.aiText}</span>

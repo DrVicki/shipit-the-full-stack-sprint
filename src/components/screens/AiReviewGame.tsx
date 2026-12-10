@@ -25,7 +25,7 @@ export function AiReviewGame({
   return (
     <Panel className="review-panel">
       <ScreenHeader
-        eyebrow={`PHASE ${levelIndex + 1} // AI STUDIO`}
+        eyebrow={`MODULE ${levelIndex + 1} // AI STUDIO`}
         title="Review the AI output"
         icon="🤖"
         tags={['AI DRAFT', 'REVIEW REQUIRED']}

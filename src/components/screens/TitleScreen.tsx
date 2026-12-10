@@ -3,11 +3,11 @@ import { PHASES } from '../../game/data';
 import { Panel } from '../Panel';
 
 const PRACTICE = [
-  'Analyzing community requirements',
-  'Designing Google and GitHub logins',
-  'Building JSX pages with Kiln + MongoDB',
-  'Enhancing and editing with AI',
-  'Reporting and presenting your process',
+  'Tracing the structure of a web application',
+  'Writing JavaScript logic and React components',
+  'Building Express APIs with MongoDB',
+  'Applying authentication and authorization',
+  'Exploring full-stack careers and portfolio evidence',
 ];
 
 export function TitleScreen({
@@ -23,7 +23,7 @@ export function TitleScreen({
         <div className="hero-copy">
           <p className="eyebrow">
             <span className="eyebrow-dot" aria-hidden="true" />
-            A COURSE PROJECT ARCADE · WEEKS 2–6
+            TECH460 · SENIOR PROJECT · 8 MODULES
           </p>
           <h1 className="wordmark" aria-label="SHIP IT!">
             SHIP{' '}
@@ -34,16 +34,16 @@ export function TitleScreen({
             by <b>Dr. Vicki Bealman</b>
           </p>
           <p className="lede">
-            You lead a student dev team building <b>PeerPal</b>, a campus
-            tutoring app, through five phases of the full-stack course project —
-            from community requirements and Google/GitHub login to Kiln,
-            MongoDB, AI enhancement, editing and the final report.
+            You lead a student dev team shipping <b>PeerPal</b>, a campus
+            tutoring app, through eight modules of TECH460 Senior Project —
+            from HTML/CSS structure and JavaScript to React, Node/Express,
+            MongoDB, auth, careers and the final capstone.
           </p>
 
           <div className="meta-row" aria-label="Game facts">
-            <span>~8 MIN</span>
-            <span>26 PROJECT DAYS</span>
-            <span>5 PHASES</span>
+            <span>~15 MIN</span>
+            <span>40 PROJECT DAYS</span>
+            <span>8 MODULES</span>
           </div>
 
           <div className="start-row">
@@ -62,26 +62,26 @@ export function TitleScreen({
           <div className="art-frame">
             <img
               src={HERO_ART}
-              alt="Pixel art of three student developers building the PeerPal app in a neon-lit dorm room"
+              alt="Pixel art of a student capstone team building the PeerPal app in a neon-lit dorm room"
             />
             <span className="art-corner art-corner-tl" aria-hidden="true" />
             <span className="art-corner art-corner-br" aria-hidden="true" />
           </div>
           <figcaption>
-            <span>PEERPAL</span> // COURSE PROJECT — BUILD 1.0
+            <span>PEERPAL</span> // TECH460 CAPSTONE — BUILD 1.0
           </figcaption>
         </figure>
       </div>
 
-      <div className="phase-strip" aria-label="Course project phases">
+      <div className="phase-strip" aria-label="TECH460 modules">
         {PHASES.map((phase, index) => (
           <div
             className={`phase-chip ${index === PHASES.length - 1 ? 'is-final' : ''}`}
             key={phase.name}
             title={phase.fullName}
-            aria-label={`${phase.week}: ${phase.fullName}`}
+            aria-label={`${phase.module}: ${phase.fullName}`}
           >
-            <span className="phase-week">{phase.week}</span>
+            <span className="phase-week">{phase.module}</span>
             <span className="phase-name">{phase.name}</span>
           </div>
         ))}
@@ -105,9 +105,9 @@ export function TitleScreen({
         <Panel className="twist-panel">
           <h2 className="panel-title">⚖️ THE TWIST</h2>
           <p>
-            Each phase, choose: do it <b>by hand</b> (slow, builds control) or{' '}
+            Each module, choose: do it <b>by hand</b> (slow, builds control) or{' '}
             <b>with AI</b> (fast, but its output hides a flaw you must catch).
-            Missed flaws become technical debt that resurfaces in the final
+            Missed flaws become technical debt that resurfaces in the capstone
             review.
           </p>
           <div className="twist-compare" aria-hidden="true">
@@ -120,7 +120,7 @@ export function TitleScreen({
       </div>
 
       <p className="title-footnote">
-        WEEKS 2–6 · 26 PROJECT DAYS · METERS: QUALITY, TEAM TRUST, DAYS
+        MODULES 1–8 · 40 PROJECT DAYS · METERS: QUALITY, TEAM TRUST, DAYS
       </p>
     </div>
   );

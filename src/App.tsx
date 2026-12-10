@@ -3,12 +3,10 @@ import { Hud } from './components/Hud';
 import { SprintMap } from './components/SprintMap';
 import { AiReviewGame } from './components/screens/AiReviewGame';
 import { ArchitectureGame } from './components/screens/ArchitectureGame';
-import { BuildPipelineGame } from './components/screens/BuildPipelineGame';
-import { ComparisonGame } from './components/screens/ComparisonGame';
 import { DemoDayScreen } from './components/screens/DemoDayScreen';
 import { EndingScreen } from './components/screens/EndingScreen';
-import { InterviewGame } from './components/screens/InterviewGame';
 import { LevelIntroScreen } from './components/screens/LevelIntroScreen';
+import { ModuleQuizGame } from './components/screens/ModuleQuizGame';
 import { SprintCompleteScreen } from './components/screens/SprintCompleteScreen';
 import { TitleScreen } from './components/screens/TitleScreen';
 import { sfx } from './game/audio';
@@ -92,11 +90,11 @@ export default function App() {
     setResult(null);
     setOutcome(null);
 
-    if (game.level < 3) {
+    if (game.level < LEVELS.length - 1) {
       setGame({ ...game, level: game.level + 1 });
       setScreen('intro');
     } else {
-      setGame({ ...game, level: 4 });
+      setGame({ ...game, level: 7 });
       setScreen('demo');
     }
   };
@@ -126,14 +124,16 @@ export default function App() {
 
   const renderHandGame = () => {
     switch (LEVELS[game.level].handGame) {
-      case 'interview':
-        return <InterviewGame onDone={completeSprint} />;
       case 'architecture':
         return <ArchitectureGame onDone={completeSprint} />;
-      case 'build':
-        return <BuildPipelineGame onDone={completeSprint} />;
-      case 'compare':
-        return <ComparisonGame onDone={completeSprint} />;
+      case 'quiz':
+        return (
+          <ModuleQuizGame
+            quiz={LEVELS[game.level].quiz ?? []}
+            levelIndex={game.level}
+            onDone={completeSprint}
+          />
+        );
       default:
         return null;
     }
@@ -165,7 +165,7 @@ export default function App() {
             />
           ) : null}
 
-          {screen === 'play' && game.level < 4 ? (
+          {screen === 'play' && game.level < LEVELS.length ? (
             mode === 'ai' ? (
               <AiReviewGame
                 review={LEVELS[game.level].review}
@@ -208,15 +208,21 @@ export default function App() {
       </main>
 
       <footer className="site-footer">
-        <span>ANALYZE</span>
+        <span>STRUCTURE</span>
         <i aria-hidden="true" />
-        <span>BUILD</span>
+        <span>JAVASCRIPT</span>
         <i aria-hidden="true" />
-        <span>ENHANCE</span>
+        <span>REACT</span>
         <i aria-hidden="true" />
-        <span>EDIT</span>
+        <span>NODE</span>
         <i aria-hidden="true" />
-        <span>REPORT</span>
+        <span>MONGO</span>
+        <i aria-hidden="true" />
+        <span>AUTH</span>
+        <i aria-hidden="true" />
+        <span>CAREERS</span>
+        <i aria-hidden="true" />
+        <span>CAPSTONE</span>
         <span className="footer-byline">BY DR. VICKI BEALMAN</span>
       </footer>
     </div>

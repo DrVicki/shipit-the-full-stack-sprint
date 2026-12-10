@@ -18,13 +18,13 @@ export function LevelIntroScreen({
   return (
     <Panel className="intro-panel">
       <ScreenHeader
-        eyebrow={`PHASE ${levelIndex + 1} OF 5 · ${phase.week}`}
+        eyebrow={`${phase.module} OF ${PHASES.length} · TECH460`}
         title={level.name}
         icon={level.icon}
         tags={[level.kind]}
       />
 
-      <p className="phase-fullname">COURSE PHASE · {phase.fullName}</p>
+      <p className="phase-fullname">TECH460 MODULE · {phase.fullName}</p>
 
       <div className="phase-brief">
         <div className="objective-box">
@@ -53,8 +53,9 @@ export function LevelIntroScreen({
       <ModePicker level={level} onChoose={onChoose} />
 
       <p className="note intro-note">
-        Every phase you skip the review, technical debt gets closer to the final
-        report. Every phase you do by hand, you trade time for judgment.
+        Every module you skip the review, technical debt gets closer to the
+        capstone report. Every module you do by hand, you trade time for
+        judgment.
       </p>
     </Panel>
   );

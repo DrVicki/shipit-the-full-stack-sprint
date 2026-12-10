@@ -37,9 +37,9 @@ export function SprintCompleteScreen({
         </span>
         <div>
           <p className="eyebrow">
-            PHASE {levelIndex + 1} // {phase.week} // COMPLETE
+            {phase.module} // TECH460 // COMPLETE
           </p>
-          <h2 className="complete-title">Phase {levelIndex + 1} complete</h2>
+          <h2 className="complete-title">Module {levelIndex + 1} complete</h2>
         </div>
         <span className={`mode-stamp is-${mode}`}>
           {mode === 'hand' ? '✋ BY HAND' : '🤖 WITH AI'}
@@ -73,7 +73,9 @@ export function SprintCompleteScreen({
 
       <div className="screen-actions">
         <button type="button" className="btn btn-primary" onClick={onNext}>
-          {levelIndex < 3 ? 'Next phase →' : 'On to Final Review →'}
+          {levelIndex < LEVELS.length - 1
+            ? 'Next module →'
+            : 'On to Capstone Review →'}
         </button>
       </div>
     </Panel>

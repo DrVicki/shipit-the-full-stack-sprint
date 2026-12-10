@@ -1,15 +1,16 @@
 export type Skill =
-  | 'Requirements'
-  | 'Design'
-  | 'Engineering'
-  | 'AI Collaboration'
-  | 'Communication';
+  | 'HTML & CSS'
+  | 'JavaScript'
+  | 'React'
+  | 'Node & Express'
+  | 'MongoDB'
+  | 'Auth & Security'
+  | 'Career Readiness'
+  | 'Project Delivery';
 
 export type Mode = 'hand' | 'ai';
 
 export type Layer = 'UI' | 'API' | 'DB';
-
-export type CompareCategory = 'manual' | 'ai' | 'both';
 
 export interface GameState {
   level: number;
@@ -35,13 +36,6 @@ export interface SprintOutcome {
   skillValue: number;
 }
 
-export interface InterviewQuestion {
-  text: string;
-  answer: string;
-  points: number;
-  tag: string;
-}
-
 export interface AiReview {
   prompt: string;
   lines: string[];
@@ -50,7 +44,20 @@ export interface AiReview {
   code?: boolean;
 }
 
-export type HandGameKind = 'interview' | 'architecture' | 'build' | 'compare';
+export interface QuizOption {
+  text: string;
+  correct: boolean;
+  feedback: string;
+}
+
+export interface QuizQuestion {
+  prompt: string;
+  code?: string[];
+  options: QuizOption[];
+  explain: string;
+}
+
+export type HandGameKind = 'architecture' | 'quiz';
 
 export interface Level {
   name: string;
@@ -62,18 +69,13 @@ export interface Level {
   aiText: string;
   flaw: string;
   handGame: HandGameKind;
+  quiz?: QuizQuestion[];
   review: AiReview;
 }
 
 export interface ArchitectureItem {
   title: string;
   layer: Layer;
-  why: string;
-}
-
-export interface ComparisonItem {
-  title: string;
-  category: CompareCategory;
   why: string;
 }
 

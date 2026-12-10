@@ -1,12 +1,13 @@
 import { PHASES } from '../game/data';
 
 export function SprintMap({ level }: { level: number }) {
-  const progress = Math.min(level, 4) * 25;
+  const current = Math.min(level, PHASES.length - 1);
+  const progress = (current / (PHASES.length - 1)) * 100;
 
   return (
     <nav
       className="sprint-map"
-      aria-label={`Phase progress: ${Math.min(level + 1, 5)} of 5`}
+      aria-label={`Module progress: ${Math.min(level + 1, PHASES.length)} of ${PHASES.length}`}
     >
       <div className="map-rail" aria-hidden="true">
         <i style={{ width: `${progress}%` }} />
@@ -14,7 +15,7 @@ export function SprintMap({ level }: { level: number }) {
       <ol className="map-nodes">
         {PHASES.map((phase, index) => {
           const state =
-            index < level ? 'done' : index === level ? 'current' : 'locked';
+            index < current ? 'done' : index === current ? 'current' : 'locked';
           return (
             <li
               key={phase.name}
