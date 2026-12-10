@@ -89,8 +89,8 @@ https://shipit-g93hvvld.manus.space
 
 Manus is the deployment target. This private GitHub repository mirrors the
 source for version control and review; it does not publish to GitHub Pages.
-Publish updates from the linked Manus WebDev project after the source changes
-have been reviewed.
+Auto-publish is enabled in the Manus WebDev Dashboard: advancing `main`
+records a checkpoint and deploys the latest successful build automatically.
 
 ## Scoring
 

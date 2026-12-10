@@ -50,3 +50,4 @@ Student preview verified at https://myskillsphere.com/learn/ship-it-the-full-sta
 - The repository is private on a GitHub plan that does not include Pages, so GitHub Pages was not enabled or deployed.
 - The attempted Pages workflow and its placeholder were removed from `main`; the Pages-specific build changes were reverted.
 - Manus remains the deployment target: https://shipit-g93hvvld.manus.space. The GitHub repository is the private source mirror for version control and review.
+- Auto-publish was enabled in the WebDev Dashboard at 17:57 UTC, so new checkpoints on `main` deploy automatically to Manus.
